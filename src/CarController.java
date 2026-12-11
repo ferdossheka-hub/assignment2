@@ -9,7 +9,7 @@ import java.util.ArrayList;
  * modifying the model state and the updating the view.
  */
 
-public class CarController {
+public class CarController extends Simulation {
     // The delay (ms) corresponds to 20 updates/second (hz)
     private final int delay = 50;
     Saab95 saab;
@@ -21,7 +21,7 @@ public class CarController {
     CarView frame;
 
     // TODO A list of cars, modify if needed
-    ArrayList<Car> cars = new ArrayList<>();
+
 
     public void startTimer() {
 
@@ -40,14 +40,14 @@ public class CarController {
 
                     int x = (int) Math.round(car.getX());
                     int y = (int) Math.round(car.getY());
-                    if (car.getDirection() == Direction.SOUTH && car.getY() <= 30) {
+                    if (car.getDirection() == Direction.SOUTH && car.getY() <= 10) {
                         car.stopEngine();
                         car.turnLeft();
                         car.turnLeft();
                         car.startEngine();
 
                     }
-                    if (car.getDirection() == Direction.NORTH && car.getY() >= 700) {
+                    if (car.getDirection() == Direction.NORTH && car.getY() >= 600) {
 
                         car.stopEngine();
                         car.turnLeft();
@@ -82,49 +82,5 @@ public class CarController {
 
     }
 
-    void gas(int amount) {
-        // TODO adapt to your needs
-        double gas = ((double) amount) / 100;
-        for (Car car : cars) {
-            car.gas(gas);
-        }
-    }
-
-    void brake(int amount) {
-        double brake = ((double) amount) / 100;
-        for (Car car : cars) {
-            car.brake(brake);
-        }
-    }
-
-    void startCars() {
-        for (Car car : cars) {
-            car.startEngine();
-        }
-    }
-
-    void stopCars() {
-        for (Car car : cars) {
-            car.stopEngine();
-        }
-    }
-    void turnLeft() {
-        for (Car car : cars) {
-            car.turnLeft();
-        }
-    }
-    void turnRight() {
-        for (Car car : cars) {
-            car.turnRight();
-        }
-
-    }
-    public void turboOn() {
-        saab.setTurboOn();
-
-    }
-    public void turboOff() {
-        saab.setTurboOff();
-    }
 
 }
